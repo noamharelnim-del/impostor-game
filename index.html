@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>אימפוסטר</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Secular+One&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1b2333;--dim:#7d8799;--line:#e6e9ef;--red:#e53935;--redD:#b71c1c;--pur:#2f6bff;--purD:#1f4fcc;--grn:#1fb36b;--grnD:#158a51;--yel:#2f6bff;--yelD:#1f4fcc;--blu:#2f6bff;--bluD:#1f4fcc}
+html,body{height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;background:#fff;color:var(--ink);overflow-x:hidden;user-select:none;-webkit-user-select:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(circle at 105% -5%,#eef3ff 0 120px,transparent 121px),
+ radial-gradient(circle at -10% 40%,#f2f4f7 0 110px,transparent 111px),
+ radial-gradient(circle at 110% 85%,#eef3ff 0 120px,transparent 121px),#fff}
+.display{font-family:'Secular One','Fredoka',sans-serif;font-weight:400}
+.screen{display:none;min-height:100%;padding:18px 18px 0;flex-direction:column;max-width:520px;margin:0 auto}
+.screen.on{display:flex;animation:in .35s ease}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.spacer{height:110px;flex:none}
+.hero{margin:-18px -18px 0;padding:26px 18px 56px;background:linear-gradient(160deg,#2f6bff,#1f4fcc);border-radius:0 0 34px 34px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#ffffff14}
+.hero::before{width:180px;height:180px;top:-60px;left:-50px}
+.hero::after{width:120px;height:120px;bottom:-40px;right:-20px}
+.logo{text-align:center;margin:0 0 2px;position:relative}
+.logo h1{font-family:'Secular One',sans-serif;font-weight:400;font-size:56px;line-height:1;color:#fff;letter-spacing:1px;text-shadow:0 4px 0 #1a3fa8}
+.logo h1 span{color:#ffdddd}
+.logo .face{font-size:44px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+.sub{display:inline-block;margin-top:10px;background:#ffffff26;border-radius:20px;padding:5px 14px;font-size:15px;position:relative}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-36px;position:relative}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:12px 10px;box-shadow:0 8px 24px rgba(27,35,51,.08);text-align:center}
+.stat .lb{font-size:14px;color:var(--dim);font-weight:700;margin-bottom:8px}
+.stat .stepper{justify-content:center}
+.stat.imp .stepper button{background:var(--red);box-shadow:0 4px 0 var(--redD)}
+.startbar{position:fixed;left:0;right:0;bottom:0;padding:14px max(18px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#fff 70%,#ffffff00);z-index:20}
+.startbar .btn{max-width:484px;margin:0 auto}
+.startbar .info{text-align:center;font-size:13px;color:var(--dim);margin-bottom:6px}
+h2{font-size:15px;margin:24px 4px 10px;font-weight:700;color:var(--dim);letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between}
+h2 .cnt{background:#eaf0ff;color:var(--pur);border-radius:20px;padding:3px 10px;font-size:13px}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(27,35,51,.06)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row b{font-size:18px;font-weight:700}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:44px;height:44px;border-radius:14px;border:0;background:var(--pur);color:#fff;font-size:26px;font-weight:700;font-family:inherit;box-shadow:0 4px 0 var(--purD)}
+.stepper button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purD)}
+.stepper .v{font-size:26px;min-width:34px;text-align:center;font-weight:700}
+.names{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.nrow{display:flex;align-items:center;gap:8px}
+.av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;box-shadow:inset 0 -3px 0 #0002}
+.names input{flex:1;min-width:0;padding:11px 14px;border-radius:14px;border:2.5px solid var(--line);background:#f6f7f9;color:var(--ink);font-size:17px;font-family:inherit;font-weight:500;outline:none;user-select:text;-webkit-user-select:text}
+.names input:focus{border-color:var(--pur)}
+.cats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cat{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 4px 9px;text-align:center;font-weight:700;font-size:14px;transition:.15s;position:relative;line-height:1.2}
+.cat .ph{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 5px;border:2.5px solid #fff;box-shadow:0 2px 8px #0003}
+.cat.photo{grid-column:span 3;display:flex;align-items:center;gap:12px;padding:10px 14px;text-align:right;font-size:18px}
+.cat.photo .ph{width:64px;height:64px;margin:0}
+.cat.photo small{display:block;font-size:13px;color:var(--dim);font-weight:500}
+.cat .e{font-size:28px;display:block;margin-bottom:2px}
+.cat.sel{border-color:var(--pur);background:#eaf0ff}
+.cat.sel::after{content:"✓";position:absolute;top:-8px;left:-6px;width:22px;height:22px;border-radius:50%;background:var(--pur);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pills{display:flex;gap:8px;margin-bottom:10px}
+.pill{flex:1;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-family:inherit;font-size:15px}
+.seg{display:flex;gap:6px}
+.seg button{padding:8px 12px;border-radius:12px;border:2.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:15px;color:var(--ink)}
+.seg button.on{background:var(--pur);border-color:var(--purD);color:#fff}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:16px;gap:10px}
+.sw{width:54px;height:32px;border-radius:30px;background:var(--line);position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 4px #0002}
+.sw.on{background:var(--grn)}
+.sw.on::after{right:26px}
+.btn{display:block;width:100%;padding:17px;border-radius:20px;border:0;font-family:'Secular One','Fredoka',sans-serif;font-size:24px;color:#fff;background:var(--pur);margin-top:14px;box-shadow:0 6px 0 var(--purD);transition:transform .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--purD)}
+.btn.red{background:var(--red);box-shadow:0 6px 0 var(--redD)}
+.btn.pur{background:var(--pur);box-shadow:0 6px 0 var(--purD)}
+.btn.grn{background:var(--grn);box-shadow:0 6px 0 var(--grnD)}
+.btn.ghost{background:#fff;color:var(--ink);border:2.5px solid var(--line);box-shadow:0 5px 0 var(--line);font-size:20px}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.pass{font-size:20px;color:var(--dim)}
+.bigav{width:110px;height:110px;font-size:58px;margin:14px 0 6px;animation:bob 2.2s ease-in-out infinite}
+.pname{font-family:'Secular One',sans-serif;font-size:46px;margin-bottom:26px}
+.tapcard{width:220px;height:280px;border-radius:28px;background:var(--pur);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:700;box-shadow:0 8px 0 var(--purD);background-image:repeating-linear-gradient(45deg,#ffffff14 0 14px,transparent 14px 28px);animation:wig 2.5s ease-in-out infinite}
+.tapcard .q{font-family:'Secular One',sans-serif;font-size:80px;line-height:1}
+@keyframes wig{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:16px}
+.ptile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:22px;border:2.5px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);font-family:inherit;font-size:18px;font-weight:700;color:var(--ink);position:relative}
+.ptile .av{width:54px;height:54px;font-size:30px}
+.ptile small{font-size:13px;color:var(--pur);font-weight:700}
+.ptile.role{background:#eaf0ff;border-color:var(--pur);box-shadow:0 4px 0 var(--purD)}
+.ptile.role.imp{background:var(--red);border-color:var(--redD);box-shadow:0 4px 0 var(--redD);color:#fff}
+.ptile .rn{font-size:14px;opacity:.75}
+.ptile .rw{font-family:'Secular One','Fredoka',sans-serif;font-size:26px;line-height:1.15;min-height:54px;display:flex;align-items:center;text-align:center}
+.ptile .rc{font-size:13px;opacity:.85}
+.ptile.role.imp small{color:#fff}
+.ptile.seen{background:#f6f7f9;color:var(--dim)}
+.ptile.seen small{color:var(--grn)}
+.ptile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+#toClues.wait{opacity:.45}
+.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:perspective(800px) rotateY(90deg) scale(.9)}100%{transform:perspective(800px) rotateY(0)}}
+.card{width:100%;min-height:330px;border-radius:30px;background:#fff;border:3px solid var(--grn);box-shadow:0 8px 0 var(--grn);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.card.imp{background:var(--red);border-color:var(--redD);box-shadow:0 8px 0 var(--redD);color:#fff}
+.card .lbl{color:var(--dim);font-size:18px;font-weight:600}
+.card.imp .lbl{color:#ffdede}
+.card .word{font-family:'Secular One',sans-serif;font-size:50px;margin:10px 0;line-height:1.15}
+.card .chip{display:inline-block;padding:6px 14px;border-radius:20px;background:#eaf0ff;color:var(--pur);font-weight:700;font-size:16px}
+.card.imp .chip{background:#ffffff30;color:#fff}
+.card .em{font-size:70px;line-height:1}
+.order{display:flex;flex-direction:column;gap:8px;margin:16px 0 6px;width:100%}
+.order .o .n{width:26px;height:26px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;margin-right:auto}
+.order .o.first .n{background:var(--grn);color:#fff}
+.order .o{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:6px 10px;font-weight:700;font-size:17px;box-shadow:0 4px 14px rgba(27,35,51,.05)}
+.order .o .av{width:36px;height:36px;font-size:19px}
+.order .o.first{border-color:var(--grn);background:#e8f7ef}
+.tip{background:#f6f7f9;border:2.5px solid var(--line);border-radius:18px;padding:12px 14px;color:var(--ink);font-size:16px;margin-top:10px;width:100%}
+.title{font-family:'Secular One',sans-serif;font-size:36px;margin:6px 0}
+.muted{color:var(--dim);font-size:15px;margin-top:6px}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:14px}
+.vote button{display:flex;align-items:center;gap:8px;padding:10px;border-radius:18px;border:2.5px solid var(--line);background:#fff;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);box-shadow:0 4px 0 var(--line);text-align:right}
+.vote button .av{width:36px;height:36px;font-size:19px}
+.vote button.sel{border-color:var(--red);background:#fdecec;box-shadow:0 4px 0 var(--red)}
+.who{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.who div{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:10px 12px;border-radius:18px;font-size:19px;font-weight:700}
+.who .av{width:38px;height:38px;font-size:20px}
+.wordbox{margin-top:12px;background:#e8f7ef;border:2.5px solid var(--grn);border-radius:18px;padding:10px 18px}
+.wordbox .w{font-family:'Secular One',sans-serif;font-size:32px;color:var(--grnD)}
+.ask{width:100%;margin-top:14px;background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:14px}
+.ask .two{display:flex;gap:10px;margin-top:10px}
+.ask .two .btn{margin-top:0;font-size:19px;padding:13px}
+.board{width:100%;margin-top:6px;display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:8px 12px;box-shadow:0 3px 0 var(--line);position:relative;overflow:hidden}
+.prow .rank{width:28px;font-size:22px;text-align:center;font-weight:700;color:var(--dim)}
+.prow .av{width:38px;height:38px;font-size:20px}
+.prow .nm{flex:1;font-weight:700;font-size:18px;text-align:right;z-index:1}
+.prow .pts{font-family:'Secular One',sans-serif;font-size:26px;z-index:1;min-width:34px;text-align:center}
+.prow .bar{position:absolute;inset:0 auto 0 0;background:#eaf0ff;transition:width .8s ease;z-index:0}
+.prow.lead{border-color:var(--yel);box-shadow:0 3px 0 var(--yelD)}
+.prow.lead .bar{background:#eaf0ff}
+.delta{position:absolute;left:52px;top:50%;transform:translateY(-50%);background:var(--grn);color:#fff;border-radius:12px;padding:2px 8px;font-weight:700;font-size:15px;z-index:2;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:translateY(-50%) scale(0)}100%{transform:translateY(-50%) scale(1)}}
+.rules{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.rules div{background:#f6f7f9;border-radius:14px;padding:8px 4px;font-size:13px;color:var(--dim);text-align:center;line-height:1.3}
+.rules b{display:block;font-family:'Secular One',sans-serif;font-weight:400;font-size:22px;color:var(--ink)}
+.round{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:4px 14px;font-weight:700;font-size:14px}
+.crown{font-size:90px;animation:bob 1.6s ease-in-out infinite}
+
+.av.pic{background:none!important;box-shadow:none;overflow:visible}
+.av.pic img{width:118%;height:118%;object-fit:contain;filter:drop-shadow(0 2px 3px #0003)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font-weight:700;z-index:60;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div id="toast" hidden></div>
+
+<!-- SETUP -->
+<section class="screen on" id="s-setup">
+  <div class="hero">
+    <div class="logo"><span class="face">🤫</span><h1>אימפוס<span>טר</span></h1></div>
+    <div class="sub">כולם יודעים את המילה... חוץ מאחד</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="lb">שחקנים</div><div class="stepper"><button onclick="chP(-1)">−</button><span class="v" id="pc"></span><button onclick="chP(1)">+</button></div></div>
+    <div class="stat imp"><div class="lb">אימפוסטרים</div><div class="stepper"><button onclick="chI(-1)">−</button><span class="v" id="ic"></span><button onclick="chI(1)">+</button></div></div>
+  </div>
+
+  <h2>שמות השחקנים</h2>
+  <div class="box" style="padding:12px"><div class="names" id="names" style="margin:0"></div></div>
+
+  <h2>קטגוריות <span class="cnt" id="catcnt"></span></h2>
+  <div class="pills"><button class="pill" onclick="allCats(true)">בחר הכל</button><button class="pill" onclick="allCats(false)">נקה</button></div>
+  <div class="cats" id="cats"></div>
+
+  <h2>הגדרות</h2>
+  <div class="box">
+    <div class="toggle"><span>להראות לאימפוסטר את הקטגוריה</span><div class="sw" id="t-cat" onclick="tog('showCat')"></div></div>
+  </div>
+
+  <div class="spacer" style="height:150px"></div>
+  <div class="startbar" id="startbar"><div class="info" id="startinfo"></div><button class="btn" onclick="startRound()">יאללה, משחקים!</button></div>
+</section>
+
+<!-- PASS -->
+<section class="screen" id="s-pass">
+  <div class="center">
+    <div class="title">מי אתה?</div>
+    <div class="muted">כל אחד לוחץ על השם שלו ורואה את הכרטיס. שלא יציצו לכם!</div>
+    <div class="pgrid" id="pgrid"></div>
+    <button class="btn" id="toClues" onclick="clues()">כולם ראו? לסבב רמזים 💬</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<!-- SHOW -->
+<section class="screen" id="s-show">
+  <div class="center">
+    <div class="card" id="card"></div>
+    <button class="btn pur" onclick="nextPlayer()">הבנתי, הסתר 🙈</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<!-- CLUES -->
+<section class="screen" id="s-talk">
+  <div class="center">
+    <span class="round" id="round-lbl"></span>
+    <div class="title">סבב רמזים</div>
+    <div class="muted">כל אחד בתורו אומר מילה אחת שקשורה למילה הסודית</div>
+    <div class="order" id="order"></div>
+    <div class="tip">💡 לא ברור מדי, שהאימפוסטר לא יעלה על המילה. לא מעורפל מדי, שלא יחשדו בך!</div>
+    <button class="btn" onclick="toVote()">כולם אמרו? להצבעה! 🗳️</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<!-- VOTE -->
+<section class="screen" id="s-vote">
+  <div class="center">
+    <div class="title">מי האימפוסטר? 🕵️</div>
+    <div class="muted" id="vote-hint"></div>
+    <div class="vote" id="vote"></div>
+    <button class="btn red" onclick="doReveal()">חשוף! 🎭</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<!-- REVEAL -->
+<section class="screen" id="s-res">
+  <div class="center">
+    <div class="title" id="res-title"></div>
+    <div class="who" id="res-who"></div>
+    <div class="wordbox"><div class="muted" style="margin:0">המילה הייתה</div><div class="w" id="res-word"></div></div>
+    <div id="res-ask" style="width:100%"></div>
+    <div id="res-next" style="width:100%"></div>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<!-- SCORE -->
+<section class="screen" id="s-score">
+  <div class="center">
+    <span class="round" id="score-round"></span>
+    <div class="title">טבלת ניקוד 🏆</div>
+    <div class="board" id="board"></div>
+    <div class="rules">
+      <div><b>+2</b>לכל הצוות כשתופסים את האימפוסטר</div>
+      <div><b>+2</b>לאימפוסטר שנתפס אבל ניחש את המילה</div>
+      <div><b>+3</b>לאימפוסטר שלא נתפס</div>
+    </div>
+    <button class="btn" onclick="startRound()">סיבוב הבא ▶</button>
+    <button class="btn ghost" onclick="show('s-setup')">הגדרות</button>
+    <button class="btn ghost" id="resetBtn" onclick="askReset(this)">איפוס ניקוד</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<!-- WINNER -->
+<section class="screen" id="s-win">
+  <div class="center">
+    <div class="crown">👑</div>
+    <div class="av bigav" id="win-av" style="animation:none"></div>
+    <div class="title" id="win-name"></div>
+    <div class="muted" style="font-size:18px">ניצח/ה את המשחק!</div>
+    <div class="board" id="win-board" style="margin-top:14px"></div>
+    <button class="btn grn" onclick="newGame()">משחק חדש 🔄</button>
+    <button class="btn ghost" onclick="show('s-setup')">הגדרות</button>
+  </div>
+  <div class="spacer"></div>
+</section>
+
+<script>
+const CATS = [
+ {"id":"friends","e":"👥","n":"החבר׳ה","w":["אסף הלוי","יוהד גושר","EY עטון","עומרי רוזנצוויג","קורל חברה של עומרי","היילי חברה של אסף","שפרה בגדדי","תמי המורה לספרות","עופר סולומון","חגי דלאל","ליאן בן דוב","עמית קראוזה","אביתר אוחנה","יהב שלמה","בן ירושלמי","רומי מרקל","נעמה השלד","מישל אלאייב","ליטל ביידר","מיי עטון","פרלי לרוס","בני מאמן שיכון","אורי עטון","גבריאלה","טליה טופר","עמית חרמון ביופורד","נעם מן","רגב חבר של EY","האקסית של חדד","אלון איש שלום","גיא ארד","איילי מומו","רמי המורה לספורט","אלון עטון","יחזקאל כוהן מאוורר","רוני שוקרון"]},
+ {"id":"food","e":"🍕","n":"אוכל","w":["פיצה","המבורגר","שווארמה","פלאפל","סושי","חומוס","שקשוקה","פסטה","גלידה","שוקולד","במבה","ביסלי","שניצל","קוסקוס","ג׳חנון","מלוואח","בורקס","ספגטי","טוסט","סלט","מרק","לביבה","סופגנייה","עוגה","קרפ","וופל","פנקייק","צ׳יפס","נקניקייה","טאקו","בוריטו","ראמן","דים סאם","קציצות","פתיתים","אורז","מוזלי","יוגורט","חביתה","סביח","קובה","מג׳דרה","בייגלה","פופקורן","שוקו","לחמניה","קרואסון","עוף בגריל","סטייק","שקדי מרק","ארטיק","קרטיב","מילקשייק","לימונדה","מיץ תפוזים","קפה","תה","שייק","נאגטס","כנפיים","צלעות","קבב","פרגית","אנטריקוט","המבורגר צמחוני","לזניה","ריזוטו","ניוקי","רביולי","פיתה","לאפה","באגט","חלה","עוגיות","בראוניז","טירמיסו","מלבי","כנאפה","בקלאווה","חלבה","טחינה","עמבה","חריף","קטשופ","מיונז","חרדל","פסטרמה","גבינה צהובה","קוטג׳","לבנה","זיתים","חמוצים","מעדן","קורנפלקס","ביצה קשה","אגרול","פאד תאי","קארי","נודלס","פלאפל בפיתה","דג מטוגן","שרימפס","מרק עוף","צ׳ולנט","קישקע","פאי","מקרון","אצבעות שוקולד","דונאט","סברס"]},
+ {"id":"animals","e":"🦁","n":"חיות","w":["אריה","פיל","ג׳ירפה","קוף","דולפין","כריש","לווייתן","נמר","זברה","היפופוטם","קרנף","תנין","צב","נחש","ארנב","חתול","כלב","סוס","פרה","כבשה","עז","תרנגולת","ינשוף","נשר","תוכי","פינגווין","דוב","דוב פנדה","קנגורו","קואלה","גמל","זאב","שועל","סנאי","עכבר","חמור","צבי","ברווז","פרפר","דבורה","נמלה","עכביש","תמנון","מדוזה","סוסון ים","קיפוד","עטלף","יען","פלמינגו","לטאה","לוטרה","בונה","אייל","ביזון","צ׳יטה","יגואר","פומה","גורילה","שימפנזה","אורנגאוטן","למור","עצלן","ארמדילו","נמלן","דורבן","בואש","גירית","חולד","אוגר","שרקן","סוס יאור","אריה ים","כלב ים","ניבתן","לווייתן קטלן","דג זהב","סלמון","טונה","תמנון ענק","סרטן","לובסטר","שרימפס","כוכב ים","קיפוד ים","חילזון","תולעת","זבוב","יתוש","חיפושית","פרת משה רבנו","חגב","צרצר","גמל שלמה","עקרב","צפרדע","קרפדה","סלמנדרה","זיקית","איגואנה","קוברה","פיתון","עורב","יונה","דרור","תוכי אפור","טווס","קוקיה","נקר","שחף","שקנאי","חסידה","עגור","הודו","אווז","לאמה","אלפקה","יאק","תן","צבוע","דינוזאור"]},
+ {"id":"places","e":"🏖️","n":"מקומות","w":["חוף ים","בית ספר","בית חולים","קניון","סופרמרקט","שדה תעופה","תחנת דלק","בית קולנוע","ספרייה","פארק","גן חיות","מסעדה","בריכה","חדר כושר","מספרה","תחנת משטרה","תחנת רכבת","אצטדיון","מוזיאון","בית כנסת","מדבר","יער","הר","מערה","אי בודד","ספינה","רכבת","מטוס","חללית","לונה פארק","קרקס","בית מלון","מגדלור","חווה","מכולת","בנק","משרד","מטבח","חדר שינה","מקלחת","גינה","גג","מעלית","חניון","מחנה צבאי","פיצרייה","ים המלח","הכותל","אילת","כנרת","בית קפה","פאב","מועדון","בית כלא","בית משפט","עירייה","דואר","בית מרקחת","מרפאה","גן ילדים","אוניברסיטה","מעבדה","מפעל","מחסן","נמל","גשר","מנהרה","כביש מהיר","צומת","כיכר","שוק","יריד","חדר בריחה","אולם באולינג","מגרש כדורגל","מגרש טניס","אולם חתונות","בית קברות","כנסייה","מסגד","ארמון","טירה","מבצר","פירמידה","מגדל אייפל","פסל החירות","מדבר סהרה","הקוטב הצפוני","ג׳ונגל האמזונס","בית עץ","צוללת","תחנת חלל","ירח","מאדים","שירותים ציבוריים","קרוואן","אוהל","סטודיו","תיאטרון","מכון יופי","מכבסה","מוסך","חנות צעצועים","חנות פרחים","מאפייה","קצביה","גלידרייה","מלתחה","ספא"]},
+ {"id":"jobs","e":"👨‍🚒","n":"מקצועות","w":["רופא","אחות","מורה","שוטר","כבאי","טייס","נהג אוטובוס","שף","מלצר","ספר","צלם","שחקן","זמר","רקדן","מתכנת","עורך דין","שופט","חייל","חקלאי","דייג","אסטרונאוט","מדען","וטרינר","רופא שיניים","חשמלאי","אינסטלטור","נגר","צייר","סופר","עיתונאי","ליצן","קוסם","מציל","מאמן כושר","שדרן","דוור","מנקה","מוכר","קופאי","בנאי","מהנדס","אדריכל","פסיכולוג","שליח","יוטיובר","כדורגלן","שופט כדורגל","גנן","טבח","מלך","מנהל בית ספר","גננת","סייעת","מדריך טיולים","שף קונדיטור","ברמן","בריסטה","מנקה רחובות","נהג משאית","נהג מונית","קברניט","דייל","פקח","מאבטח","בלש","מרגל","ראש ממשלה","נשיא","שגריר","רב","כומר","בנקאי","רואה חשבון","מתווך","מוכר רכבים","צורף","חייט","סנדלר","מנעולן","טכנאי","מכונאי","רתך","צבעי","זגג","מעצב אופנה","דוגמן","מאפר","קעקועאי","מיילדת","מנתח","רוקח","פיזיותרפיסט","דיאטנית","ספרן","ארכיאולוג","גאולוג","חוקר חלל","מטאורולוג","קריין","במאי","תסריטאי","מפיק","צלם וידאו","טיקטוקר","גיימר","די ג׳יי","מדריך שחייה","שומר לילה","כלבן","מאלף אריות"]},
+ {"id":"sports","e":"⚽","n":"ספורט","w":["כדורגל","כדורסל","טניס","שחייה","ריצה","אופניים","כדורעף","איגרוף","ג׳ודו","קראטה","התעמלות","גלישה","סקי","החלקה על קרח","גולף","בייסבול","פוטבול","רוגבי","הוקי","פינג פונג","באולינג","חץ וקשת","אגרוף תאילנדי","טיפוס","סקייטבורד","רכיבה על סוסים","צלילה","שחמט","מרתון","קפיצה לגובה","קפיצה במוט","הרמת משקולות","יוגה","פילאטיס","כדוריד","פאדל","מטקות","קריקט","סנוקר","דרטס","מרוץ מכוניות","פורמולה 1","טריאתלון","קיאק","חתירה","סייף","היאבקות","באדמינטון","פריזבי","טאקוונדו","קפוארה","סומו","אגרוף","ריצת מכשולים","רכיבת הרים","BMX","סנובורד","קייט סרפינג","גלישת רוח","ווייקבורד","שייט","דיג","ציד","אומנויות לחימה","MMA","קרב רחוב","כדורגל חופים","כדורעף חופים","פוטסל","כדור מים","קפיצה למים","שחייה צורנית","החלקה אמנותית","בובסלי","קרלינג","ביאתלון","הוקי קרח","הוקי שדה","לקרוס","קורפבול","טניס שולחן","סקווש","ספידבול","פיקלבול","קט רגל","אופני מסלול","קפיצת רוחק","זריקת כידון","זריקת דיסקוס","הדיפת כדור ברזל","ריצת 100 מטר","ריצת שליחים","פרקור","ברייקדנס","טרמפולינה","צניחה חופשית","בנג׳י","רפטינג","קניונינג","גלגיליות","אירובי","זומבה","קרוספיט","ספינינג","ריצת שטח","ג׳וקי","פולו","שחמט מהיר"]},
+ {"id":"objects","e":"📱","n":"חפצים","w":["טלפון","מחשב","טלוויזיה","מקרר","מיקרוגל","מכונת כביסה","מזגן","מאוורר","שעון","משקפיים","מטריה","תיק","ארנק","מפתח","מנעול","כרית","שמיכה","מיטה","ספה","כיסא","שולחן","מנורה","מראה","מברשת שיניים","משחת שיניים","סבון","מגבת","מספריים","עט","עיפרון","מחק","מחברת","ספר","שלט","אוזניות","רמקול","מצלמה","כדור","בלון","נר","מצית","סיר","מחבת","כוס","צלחת","מזלג","סכין","כף","קומקום","מגהץ","מטען","שלט טלוויזיה","ג׳ויסטיק","טאבלט","מחשב נייד","מקלדת","עכבר","מדפסת","סוללה","פנס","מצפן","משקפת","טלסקופ","מיקרוסקופ","מגדלת","מטף","אזעקה","פעמון","מגבר","מיקרופון","חצובה","אוהל","שק שינה","צידנית","תרמוס","בקבוק מים","קופסת אוכל","שקית","ארגז","מזוודה","עגלת קניות","עגלת תינוק","מוצץ","חיתול","בקבוק תינוק","משחק קופסה","קוביה","קלפים","כדור פורח","עפיפון","בומרנג","יו-יו","סביבון","פטיש","מברג","מסמור","מקדחה","סרט מדידה","דבק","נייר טואלט","מברשת שיער","מסרק","פן","מחליק שיער","מכונת גילוח","בושם","דאודורנט","שפתון","לק","קיסם"]},
+ {"id":"clothes","e":"👕","n":"בגדים","w":["חולצה","מכנסיים","ג׳ינס","שמלה","חצאית","מעיל","סוודר","קפוצ׳ון","גרביים","נעלי ספורט","סנדלים","כפכפים","מגפיים","כובע","כובע גרב","צעיף","כפפות","עניבה","חגורה","פיג׳מה","בגד ים","משקפי שמש","שעון יד","שרשרת","טבעת","עגילים","צמיד","חליפה","וסט","טייץ","קרוקס","נעלי עקב","גלימה","סינר","מדים","תחתונים","חלוק","כתפייה","פפיון","קסקט","גופייה","חולצה מכופתרת","חולצת פולו","טרנינג","מכנסי ברמודה","שורטס","אוברול","ז׳קט עור","מעיל גשם","פליז","וסט פוך","חולצת כדורגל","מדי בית ספר","חליפת חלל","חליפת צלילה","בגד גוף","חזייה","בוקסר","גרבי ברך","גרביונים","נעלי בית","נעלי בובה","נעלי כדורגל","נעלי סקי","נעלי עבודה","מוקסינים","כובע קש","כובע בוקרים","כובע צמר","קסדה","מצחייה","בנדנה","סרט לשיער","קשת לשיער","גומייה","משקפי שחייה","מסיכה","כפפות אגרוף","שעון חכם","תיק גב","פאוץ׳","פרווה","קימונו","סארי","טוגה","כיפה","טלית","שטריימל","שמלת כלה","טוקסידו"]},
+ {"id":"movies","e":"🎬","n":"סרטים וסדרות","w":["הארי פוטר","מלך האריות","טיטניק","שרק","פרוזן","צעצוע של סיפור","מלחמת הכוכבים","ספיידרמן","באטמן","סופרמן","הנוקמים","איירון מן","מוצאים את נמו","מכוניות","השודדים מהקריביים","שר הטבעות","פארק היורה","מטריקס","רוקי","מהיר ועצבני","מיניונים","גנוב על הזמן","אלאדין","סינדרלה","שלגיה","מואנה","אינסייד אאוט","קונג פו פנדה","מדגסקר","עידן הקרח","שוברים שורות","משחקי הכסל","חברים","הסימפסונים","ספוג בוב","בית הנייר","דברים מוזרים","משחק הדיונון","קופה ראשית","הפיג׳מות","שעת חינוך","אבודים","פאודה","שטיסל","גאליס","החממה","הבורר","רמזור","ארץ נהדרת","חתונמי","אווטאר","טרמינטור","רמבו","ג׳ייסון בורן","ג׳יימס בונד","משימה בלתי אפשרית","אינדיאנה ג׳ונס","בחזרה לעתיד","ET","מלתעות","רוקי בלבואה","הסנדק","פורסט גאמפ","שרשרת הורדות","אינספשן","בין כוכבים","הלילה של האביר האפל","ג׳וקר","ונום","דדפול","גארדיאנס של הגלקסיה","מלך הבירה","קוקו","למעלה","רטטוי","וול-E","החיים של הבאג","מפלצות בע״מ","משפחת סופר על","זוטרופוליס","רפונזל","ענני גשם","בלה","היפה והחיה","בת הים הקטנה","מולאן","פוקהונטס","הרקולס","טרזן","פיטר פן","עליסה בארץ הפלאות","הדרקון הראשון שלי","טרולים","חתול במגפיים","ביג הירו 6","מועדון קרב","הישרדות","האח הגדול","הכוכב הבא","נינג׳ה ישראל","מאסטר שף","וונזדיי","הכתר","לוסיפר","המשרד","סיינפלד","ברוקלין 99","האחיות המופלאות","מוטי המשוגע","החברים של נאור","היהודים באים","זגורי אימפריה"]},
+ {"id":"celebs","e":"⭐","n":"מפורסמים","w":["מסי","רונאלדו","נימאר","אמבפה","הולנד","לברון ג׳יימס","מייקל ג׳ורדן","אלברט איינשטיין","טיילור סוויפט","ג׳סטין ביבר","מייקל ג׳קסון","ביונסה","אדל","אילון מאסק","ביל גייטס","מר ביסט","דונלד טראמפ","צ׳רלי צ׳פלין","מרילין מונרו","שייקספיר","נפוליאון","קליאופטרה","אלביס","אמינם","דרייק","רונלדיניו","זידאן","פלה","מרדונה","בן גוריון","עומר אדם","נועה קירל","אייל גולן","סטטיק","בן אל","שרית חדד","עדן חסון","אושר כהן","ערן זהבי","דני אבדיה","גל גדות","דוויין ג׳ונסון","לאונרדו דיקפריו","טום קרוז","בראד פיט","שרלוק הולמס","מוצרט","בטהובן","פיקאסו","ואן גוך","נטע ברזילי","עידן רייכל","שלמה ארצי","אריק איינשטיין","זוהר ארגוב","עופרה חזה","ריטה","מרגול","אנה זק","יובל רפאל","ליאור נרקיס","משה פרץ","רותם סלע","בר רפאלי","יהודה לוי","ליאור רז","אסי עזר","אייל ברקוביץ׳","יוסי בניון","עומרי כספי","גל פרידמן","ארטיום דולגופיאט","לינוי אשרם","נטע ריבקין","ביבי נתניהו","גולדה מאיר","יצחק רבין","הרצל","מרטין לותר קינג","נלסון מנדלה","גנדי","אברהם לינקולן","וינסטון צ׳רצ׳יל","המלכה אליזבת","הנסיך הארי","קים קרדשיאן","ריהאנה","לייידי גאגא","אריאנה גרנדה","בילי אייליש","אד שירן","ברונו מארס","בד באני","דואה ליפה","סנופ דוג","קניה ווסט","ג׳ים קארי","אדם סנדלר","ג׳קי צ׳אן","ברוס לי","ארנולד שוורצנגר","סילבסטר סטאלון","וויל סמית׳","ג׳וני דפ","מארק צוקרברג","סטיב ג׳ובס","ג׳ף בזוס","ווראן באפט"]},
+ {"id":"countries","e":"🌍","n":"מדינות וערים","w":["ישראל","צרפת","איטליה","ספרד","גרמניה","אנגליה","ארצות הברית","ברזיל","ארגנטינה","מקסיקו","יפן","סין","הודו","תאילנד","מצרים","יוון","טורקיה","רוסיה","אוסטרליה","קנדה","פורטוגל","הולנד","שווייץ","קפריסין","דובאי","פריז","לונדון","ניו יורק","רומא","ברצלונה","טוקיו","לאס וגאס","אמסטרדם","ברלין","תל אביב","ירושלים","חיפה","באר שבע","אילת","ניו זילנד","איסלנד","קוריאה","ויאטנם","מרוקו","קובה","ג׳מייקה","אלסקה","הוואי","מונקו","ונציה","קרואטיה","מונטנגרו","גאורגיה","אוקראינה","פולין","הונגריה","רומניה","בולגריה","צ׳כיה","אוסטריה","בלגיה","דנמרק","שוודיה","נורווגיה","פינלנד","אירלנד","סקוטלנד","וויילס","קולומביה","פרו","צ׳ילה","אורוגוואי","ונצואלה","ניגריה","קניה","דרום אפריקה","אתיופיה","ירדן","סעודיה","איחוד האמירויות","קטאר","אירן","עיראק","פקיסטן","נפאל","סרי לנקה","אינדונזיה","באלי","פיליפינים","סינגפור","מלזיה","הונג קונג","מונגוליה","ניו דלהי","בנגקוק","איסטנבול","אתונה","פראג","בודפשט","וינה","מדריד","ליסבון","מילאנו","מיאמי","לוס אנג׳לס","שיקגו","טורונטו","ריו דה ז׳ניירו","סידני","קהיר","מוסקבה","נתניה","אשדוד","נצרת","טבריה","צפת","הרצליה","רמת גן","פתח תקווה"]},
+ {"id":"brands","e":"🏷️","n":"מותגים","w":["אפל","סמסונג","גוגל","נייקי","אדידס","פומה","קוקה קולה","פפסי","מקדונלדס","בורגר קינג","KFC","דומינוס","סטארבקס","טסלה","ב.מ.וו","מרצדס","פרארי","לגו","ברבי","נטפליקס","יוטיוב","טיקטוק","אינסטגרם","וואטסאפ","ספוטיפיי","פלייסטיישן","אקסבוקס","נינטנדו","אמזון","איקאה","זארה","רולקס","גוצ׳י","לואי ויטון","דיסני","מארוול","פורטנייט","מיינקראפט","רובלוקס","שטראוס","אסם","תנובה","עלית","ויסוצקי","רמי לוי","שופרסל","ווייז","סופר-פארם","קסטרו","פוקס","מיקרוסופט","אינטל","סוני","LG","שיאומי","הואווי","נוקיה","קנון","ניקון","גו פרו","דייסון","פיליפס","בוש","טויוטה","יונדאי","קיה","מאזדה","פולקסווגן","אאודי","פורשה","למבורגיני","ג׳יפ","הארלי דייווידסון","יאמהה","ריד בול","ספרייט","פאנטה","נסטלה","נוטלה","אוראו","קינדר","מ&מ׳ס","סניקרס","טוויקס","פרינגלס","דוריטוס","צ׳יטוס","היינץ","פיצה האט","סאבווי","ארומה","קפה קפה","מקס ברנר","וולט","אובר","גט","איירביאנבי","בוקינג","פייסבוק","סנאפצ׳ט","טוויטר","דיסקורד","טוויץ׳","סטים","אפל ווטש","אייפון","גלקסי","אדידס סופרסטאר","קונברס","ואנס","ניו באלאנס","ריבוק","אנדר ארמור","שאנל","דיור","פראדה","ורסאצ׳ה","לקוסט","טומי הילפיגר","ליווייס","H&M","שיין","עלי אקספרס","טמו"]},
+ {"id":"vehicles","e":"🚗","n":"כלי תחבורה","w":["מכונית","אוטובוס","משאית","אופנוע","אופניים","קורקינט","רכבת","רכבת תחתית","רכבל","מטוס","מסוק","רחפן","חללית","טיל","ספינה","סירה","צוללת","קאנו","אופנוע ים","מונית","אמבולנס","ניידת משטרה","כבאית","טרקטור","טנק","לימוזינה","קרוואן","גלשן","סקייטבורד","רולרבליידס","כדור פורח","מצנח","מעלית","מדרגות נעות","כרכרה","טרקטורון","קלנועית","אופניים חשמליים","מזחלת","גונדולה","רכב שטח","ג׳יפ","טנדר","מיניבוס","אוטובוס קומותיים","טרולי","חשמלית","רכבת קלה","רכבת הרים","רכבת משא","קטר קיטור","רכבת מהירה","מטוס קרב","מטוס נוסעים","מטוס פרטי","מטוס נייר","דאון","רחפן משלוחים","צפלין","מעבורת","יאכטה","מפרשית","סירת מנוע","סירת גומי","רפסודה","חסקה","קיאק","נושאת מטוסים","ספינת פיראטים","ספינת קרוזים","סירת דייגים","גרר","מלגזה","מחפרון","משאית זבל","משאית בטון","מנוף","דחפור","מכבש","רכב מרוץ","קארטינג","באגי","אופנוע שטח","טוסטוס","וספה","אופניים חד אופן","אופני טנדם","תלת אופן","עגלה","קרון","מרכבת חלל","עב״ם","רכב אוטונומי","מכונית מתעופפת"]},
+ {"id":"nature","e":"🌳","n":"טבע ומזג אוויר","w":["שמש","ירח","כוכב","ענן","גשם","שלג","ברד","ברק","רעם","קשת בענן","רוח","סופה","צונאמי","רעידת אדמה","הר געש","מפל","נהר","אגם","ים","אוקיינוס","מדבר","ג׳ונגל","יער","עץ","פרח","ורד","חמנייה","קקטוס","דשא","אבן","חול","קרחון","אי","מערה","חוף","גל","שקיעה","זריחה","ערפל","זיקוקים","אגם קפוא","נחל","מעיין","באר","ביצה","נווה מדבר","דיונה","צוק","עמק","גבעה","מכתש","קניון","שונית אלמוגים","לגונה","מפרץ","חצי אי","קרחון צף","שלג נמס","כפור","טל","לחות","שרב","חמסין","הוריקן","טורנדו","מערבולת","אבק","סופת חול","ליקוי חמה","ליקוי ירח","ירח מלא","כוכב נופל","שביט","גלקסיה","שביל החלב","זוהר צפוני","גחלילית","שורש","ענף","עלה","גזע","בלוט","אצטרובל","אורן","אלון","דקל","ברוש","ערבה","במבוק","שושן","נרקיס","כלנית","רקפת","צבעוני","חרצית","לבנדר","אזוב","פטרייה","סלע","גרגר חול"]},
+ {"id":"fruits","e":"🍉","n":"פירות וירקות","w":["תפוח","בננה","תפוז","אבטיח","מלון","ענבים","תות","דובדבן","אננס","מנגו","קיווי","אפרסק","שזיף","אגס","רימון","תאנה","תמר","לימון","אבוקדו","קוקוס","פפאיה","ליצ׳י","עגבנייה","מלפפון","גזר","תפוח אדמה","בצל","שום","חסה","כרוב","ברוקולי","כרובית","פלפל","חציל","קישוא","דלעת","תירס","אפונה","פטרייה","סלק","אוכמניות","פטל","חמוציות","אשכולית","פומלה","קלמנטינה","מנדרינה","ליים","נקטרינה","משמש","אפרסמון","גויאבה","פסיפלורה","קרמבולה","דרקון פרי","דוריאן","רמבוטן","פיטאיה","מישמש","ענבי שועל","שסק","חבוש","זית","לוף","ארטישוק","אספרגוס","כרישה","סלרי","שמיר","פטרוזיליה","כוסברה","נענע","בזיליקום","רוזמרין","ג׳ינג׳ר","צנון","צנונית","לפת","קולרבי","בטטה","דלורית","שעועית ירוקה","פול","חומוס גרגרים","עדשים","פלפל חריף","פלפל צ׳ילי","עגבניות שרי","מלפפון חמוץ","תרד","עלי גפן","כרוב ניצנים","שומר","ארוגולה"]},
+ {"id":"school","e":"🏫","n":"בית ספר","w":["מבחן","שיעורי בית","הפסקה","צלצול","לוח","מורה","מנהל","כיתה","ילקוט","קלמר","מחברת","סרגל","מחשבון","מתמטיקה","אנגלית","היסטוריה","תנ״ך","ספורט","מדעים","טיול שנתי","מסיבת סיום","תעודה","בגרות","ציון","שולחן","כיסא","מחק","מחדד","חדר מורים","אוטובוס הסעה","חופש גדול","מגמה","ספרייה","מעבדה","יומן","טיפקס","מרקר","מדבקה","סיפורי ילדים","חוג","טופס","מבחן פתע","עבודה בקבוצות","מצגת","הגשה","ציון 100","נכשל","אזהרה","השעיה","טלפון מוחרם","ארוחת עשר","כריך","מזכירות","יועצת","אחות בית ספר","אב בית","מגרש ספורט","שער בית הספר","ארון כיתתי","לוח חכם","מקרן","גיר","מחוק","דף משבצות","דף שורות","תעודת הצטיינות","יום הורים","אסיפת הורים","ועד כיתה","נציג מועצה","טקס","יום ספורט","יום כיף","הצגת סוף שנה","שיעור חופשי","מילוי מקום","מורה מחליפה","שיעור פרטי","שיעורי עזר","קייטנה","תנועת נוער","צופים","בני עקיבא","מכינה","שנת שירות","שנה א׳","כיתה א׳","תיכון","חטיבת ביניים","פסיכומטרי","פרויקט גמר","מחשבון מדעי","פרגול","טבלת כפל","הכתבה","חיבור"]},
+ {"id":"holidays","e":"🎉","n":"חגים ואירועים","w":["ראש השנה","יום כיפור","סוכות","חנוכה","פורים","פסח","שבועות","ל״ג בעומר","יום העצמאות","ט״ו בשבט","יום הולדת","חתונה","בר מצווה","ברית","סיום שנה","מסיבת רווקים","כריסמס","ליל כל הקדושים","שנה חדשה","ולנטיין","מונדיאל","אולימפיאדה","אירוויזיון","הופעה","פסטיבל","מסיבת פיג׳מות","על האש","פיקניק","קמפינג","יום הולדת הפתעה","מסיבת תחפושות","סדר פסח","הדלקת נרות","משלוח מנות","תחפושת","סופגניות","מצה","שופר","סוכה","מנורה","הילולה","חינה","אירוסין","שבע ברכות","יום נישואין","יום האם","יום המשפחה","יום הזיכרון","יום השואה","יום ירושלים","תשעה באב","שמחת תורה","הושענא רבה","סליחות","תשליך","כפרות","מימונה","סיגד","רמדאן","עיד אל פיטר","פסחא","דיוואלי","ראש השנה הסיני","חג ההודיה","יום הולדת 18","מסיבת גיוס","מסיבת שחרור","שחרור מהצבא","טיול אחרי צבא","מסיבת יום הולדת לכלב","שבת חתן","מסיבת הפתעה","ערב משחקים","ערב קריוקי","ליל הסדר","ארבע הקושיות","אפיקומן","הגדה","לולב","אתרוג","מדורה","תפוח בדבש","רימון","נר נשמה","משואה","זיקוקים","מצעד","פסטיבל אורות","בלאק פריידיי"]},
+ {"id":"music","e":"🎸","n":"מוזיקה","w":["גיטרה","פסנתר","תופים","כינור","חליל","חצוצרה","סקסופון","בס","דרבוקה","אורגן","מפוחית","צ׳לו","נבל","אקורדיון","מיקרופון","רמקול","אוזניות","די ג׳יי","קריוקי","מקהלה","תזמורת","להקה","ראפ","רוק","פופ","ג׳אז","מזרחית","היפ הופ","טכנו","קלאסית","רגאיי","הופעה","אלבום","קליפ","פלייליסט","שיר ערש","המנון","תקליט","מנצח","סולו","טרומבון","טובה","קלרינט","אבוב","בסון","קרן יער","משולש","קסילופון","מרימבה","קונגס","בונגוס","טמבורין","מצילתיים","עוד","בוזוקי","קאנון","סיטאר","באנג׳ו","יוקלילי","גיטרה חשמלית","קלידים","סינתיסייזר","דיסקו","פאנק","מטאל","פאנק רוק","קאנטרי","בלוז","סול","R&B","רגאטון","קיי פופ","אופרה","מחזמר","טראנס","האוס","דאבסטפ","פלייבק","מטרונום","תווים","אקורד","מקצב","פזמון","בית","גשר","רמיקס","קאבר","דואט","להיט","מצעד פזמונים","פסטיבל מוזיקה","אוזניות סטודיו","מגבר","פדל","מקהלת ילדים","שיר יום הולדת","שיר מונדיאל","אירוויזיון"]},
+ {"id":"games","e":"🎮","n":"משחקים","w":["פיפ״א","מיינקראפט","פורטנייט","רובלוקס","GTA","מריו","פוקימון","טטריס","פאקמן","אמונג אס","קלאש רויאל","קנדי קראש","סאבוויי סרפרס","אנגרי בירדס","זלדה","סוניק","קול אוף דיוטי","ברול סטארס","שחמט","דמקה","שש בש","מונופול","סקראבל","רמי","טאקי","קלפים","מחבואים","תופסת","קלאס","דג מלוח","מחניים","גולות","חמש אבנים","סודוקו","פאזל","לגו","בובות","קוביה הונגרית","יו-יו","באולינג","ראקט ליג","ווליורנט","אוברווטש","ליג אוף לג׳נדס","אייפקס","פאלגייז","סטארדיו ואלי","אנימל קרוסינג","אנג׳רי בירדס","פרואיט נינג׳ה","טמפל ראן","הדי בירד","וורדל","טריוויה","אתגר מחשבה","איש תלוי","איקס עיגול","אבן נייר ומספריים","תופסת גובה","מחבואים בחושך","כיסאות מוזיקליים","חם קר","טלפון שבור","אמת או חובה","מי אני","אליאס","טאבו","פיקשנרי","קטאן","ג׳נגה","אונו","דוביל","טוויסטר","סנייק","באבלס","מיני גולף","לייזר טאג","פיינטבול","חדר בריחה","קווסט","פליפר","שולחן הוקי","כדורגל שולחן","ביליארד","קליעה למטרה","גלגל המזל","בינגו","לוטו","משחק זיכרון","פאזל 1000 חלקים","דומינו","שבץ נא","ריזיקו","מלכודת","לגו נינג׳גו"]},
+ {"id":"body","e":"🫀","n":"גוף האדם","w":["ראש","עין","אף","פה","אוזן","שן","לשון","שיער","גבה","ריסים","צוואר","כתף","יד","אצבע","ציפורן","מרפק","בטן","גב","רגל","ברך","כף רגל","בוהן","עקב","לב","מוח","ריאות","קיבה","עצם","שריר","עור","דם","זקן","שפם","לחי","סנטר","מצח","פופיק","גומה","קרסול","פרק כף היד","גולגולת","צלעות","עמוד שדרה","ירך","שוק","זרוע","אמה","כף יד","אגודל","זרת","אצבע משולשת","שפה","חניכיים","שן בינה","גרון","שקדים","אוזן תיכונה","אישון","קשתית","עפעף","נחיריים","כבד","כליות","מעיים","טחול","עורק","וריד","עצב","גיד","ברך שרוטה","שלפוחית","צלקת","נקודת חן","נמש","פצעון","קמט","קשקשים","זיעה","דמעה","רוק","שיהוק","עיטוש","פיהוק","נחירה","חום","צינון","שפעת","כאב ראש","כאב בטן","פלאסטר","גבס","תחבושת","זריקה","מדחום"]},
+ {"id":"superheroes","e":"🦸","n":"גיבורים ודמויות","w":["ספיידרמן","באטמן","סופרמן","וונדר וומן","איירון מן","הענק הירוק","ת׳ור","קפטן אמריקה","בלאק פנתר","דדפול","וולברין","הג׳וקר","תאנוס","מיקי מאוס","דונלד דאק","באגס באני","סמרפים","פו הדוב","פיקאצ׳ו","מריו","סוניק","שרק","אלזה","אולף","באז שנות אור","וודי","ספוג בוב","פטריק","הומר סימפסון","בארט סימפסון","פיטר פן","הוק","פינוקיו","אלאדין","ג׳יני","דורה","פפה פיג","פאו פטרול","מיניון","גרו","אקוומן","הפלאש","גרין לנטרן","סייבורג","קפטן מארוול","בלאק וידו","הוקאיי","אנט-מן","דוקטור סטריינג׳","סקרלט וויץ׳","ויז׳ן","לוקי","גרוט","רוקט","סטאר לורד","גמורה","וונום","גרין גובלין","מגנטו","פרופסור X","סטורם","קטוומן","רובין","הארלי קווין","לקס לות׳ר","דארת׳ ויידר","לוק סקייווקר","יודה","צ׳ובקה","מנדלוריאן","גרוגו","הארי פוטר","הרמיוני","וולדמורט","דמבלדור","גנדלף","גולום","פרודו","ג׳ק ספארו","אינדיאנה ג׳ונס","ג׳יימס בונד","טרמינטור","רובוקופ","גודזילה","קינג קונג","דרקולה","פרנקנשטיין","זורו","רובין הוד","טרזן","סנטה קלאוס","שלגיה","כיפה אדומה","הזאב הרע","שלושת החזירים הקטנים","עמי ותמי","דני הגדול","קופיקו","פלוטו","גופי","טום וג׳רי","סקובי דו"]},
+ {"id":"home","e":"🏠","n":"בבית","w":["סלון","מטבח","חדר שינה","שירותים","אמבטיה","מרפסת","מחסן","חדר כביסה","ממ״ד","מסדרון","דלת","חלון","תריס","וילון","שטיח","מדף","ארון","מגירה","כיור","ברז","מקלחון","אסלה","תנור","כיריים","מדיח כלים","מקרר","פח","מטאטא","שואב אבק","דלי","סמרטוט","קולב","שעון קיר","תמונה","עציץ","פעמון","מפתחות","שלט מזגן","טוסטר","בלנדר","דלת כניסה","מפתח בית","אינטרקום","מזוזה","מתלה מעילים","נעליים בכניסה","ארון נעליים","ספרייה","שידה","שידת לילה","מראה גדולה","ארון בגדים","מזרן","כרית נוצות","פוף","כורסה","שולחן סלון","מזנון","טלוויזיה","נברשת","מנורת לילה","מפסק חשמל","שקע","כבל מאריך","מנורת שולחן","שולחן אוכל","מפה","כלי הגשה","ארון מטבח","מגירת סכו״ם","מקרר מגנטים","מכונת קפה","קומקום חשמלי","סיר לחץ","מחבת טפלון","קרש חיתוך","מגבת מטבח","ספוג","סבון כלים","אבקת כביסה","מייבש","חבל כביסה","אטבים","סל כביסה","קרם ידיים","וילון מקלחת","אמבטיית קצף","דוד שמש","מזגן מפוצל","רדיאטור","חלון ממ״ד","דשא סינטטי","ערסל","מנגל","מרפסת שמש","עציץ נענע","בית לכלב","מלונה","מעקה","מרתף","עליית גג"]},
+ {"id":"israel","e":"🇮🇱","n":"ישראלי","w":["פלאפל","חומוס","שקשוקה","במבה","ביסלי","קרטיב","מטקות","סנדלים תנכיות","כובע טמבל","קיבוץ","מושב","צבא","טירונות","גיבוש","חופש גדול","הכותל","מצדה","ים המלח","אילת","כנרת","גולן","נגב","שוק הכרמל","מחנה יהודה","שבת","קידוש","חלה","פיתה","ממ״ד","צפירה","מונית שירות","רב קו","קופת חולים","מילואים","בורקס","סביח","שוקו בשקית","קריית שמונה","טיול שנתי","חפלה","דגל ישראל","המנון","התקווה","מנורה","תעודת זהות","צו ראשון","יום סיירות","קורס קצינים","שמירה","כומתה","דסקית","אפוד","שקם","חמשוש","שבת בבית","אוכל של סבתא","ארוחת שישי","טיול לצפון","צימר","קמפינג בכנרת","טרמפ","פקק באיילון","נתיבי איילון","רכבת ישראל","אגד","דן","מונית ספיישל","גלגלצ","ערוץ 2","הכוכב הבא","האח הגדול","מכבי תל אביב","הפועל","בית״ר","מכבי חיפה","דרבי","מגילת העצמאות","הכנסת","בחירות","פתק","תור בקופת חולים","ביטוח לאומי","ארנונה","דואר ישראל","משלוח מאמזון","חולצת תנועה","נעלי שורש","קרטיב לימון","ארטיק שלגון","בייגלה בשקית","אבטיח וגבינה","חלה ביום שישי","צ׳יפס בפיתה","פלאפל ב-2 בלילה","קיוסק","פיצוצייה","מקדונלדס בצומת"]},
+ {"id":"tech","e":"💻","n":"טכנולוגיה ואינטרנט","w":["וואטסאפ","אינסטגרם","טיקטוק","יוטיוב","גוגל","צ׳אט GPT","סלפי","אימוג׳י","האשטג","לייק","סטורי","סטרימר","פודקאסט","אפליקציה","סיסמה","וויי פיי","בלוטות׳","מטען","סוללה","אוזניות אלחוטיות","שעון חכם","רובוט","בינה מלאכותית","משקפי מציאות מדומה","קונסולה","מקלדת","עכבר","מסך","מדפסת","דיסק און קי","ענן","וירוס","האקר","אימייל","זום","מם","גיף","הורדה","עדכון","צילום מסך","נטפליקס","דיסני פלוס","ספוטיפיי","אפל מיוזיק","גוגל מפות","ווייז","אובר","וולט","תן ביס","ביט","פייבוקס","אפל פיי","קוד QR","סיסמה חזקה","אימות דו שלבי","קוד אימות","ספאם","פישינג","בוט","קוקיז","פופ אפ","פרסומת","מנוי","טרנד","ויראלי","אינפלואנסר","לייב","סטרים","הייטר","תגובה","שיתוף","סטטוס","פרופיל","תמונת פרופיל","בלוק","מיוט","ריפוסט","קבוצת וואטסאפ","קבוצת כיתה","הודעה קולית","וי כחול","הקלדה...","מצב טיסה","סוללה 1%","מטען מהיר","פאוורבנק","מסך שבור","מגן מסך","כיסוי לטלפון","אייקלאוד","גיבוי","וייפיי של השכנים","ראוטר","5G","מחשב גיימינג","כרטיס מסך","מקלדת RGB","מצלמת רשת","הדפסה תלת ממדית"]},
+ {"id":"feelings","e":"😂","n":"פעולות","w":["לרקוד","לשיר","לישון","לאכול","לשחות","לרוץ","לקפוץ","לצחוק","לבכות","לצעוק","ללחוש","לבשל","לנקות","לכבס","לגהץ","להתקלח","לצחצח שיניים","להתלבש","לנהוג","לטוס","לטפס","לצלם","לצייר","לכתוב","לקרוא","לשחק","לנגן","לחבק","לנשק","להתעטש","לפהק","לנחור","לשרוק","להתגלח","להסתפר","לדוג","לחפור","לגלוש","להתאמן","לחלום","לגרד","לנשוף","לנשום","לרעוד","להזיע","להתבייש","להתעצבן","להתאהב","להיפרד","להתחתן","להתפלל","למדוט","לחלום בהקיץ","לשקר","לסלוח","להתנצל","לקנא","להשוויץ","לשתוק","לרכל","לקטר","להתלונן","לשבח","להחמיא","לנצח","להפסיד","לרמות","לבלף","להתחבא","לחפש","לגלות","למצוא","לאבד","לשכוח","לזכור","להירדם","להתעורר","לנמנם","למתוח","להתמתח","לזחול","להחליק","ליפול","להתגלגל","לשחות על הגב","לצלול","לחתוך","לקלף","לערבב","לטגן","לאפות","לטעום","להריח","למחוא כפיים","לנופף","לקרוץ","לחייך","לגהק"]}
+];
+</script>
+<script>
+const AV=[['🦊','#eef1f6'],['🐸','#eef1f6'],['🐼','#eef1f6'],['🐯','#eef1f6'],['🐵','#eef1f6'],['🐨','#eef1f6'],['🦁','#eef1f6'],['🐷','#eef1f6'],['🐙','#eef1f6'],['🐳','#eef1f6'],['🦄','#eef1f6'],['🐔','#eef1f6'],['🐶','#eef1f6'],['🐱','#eef1f6'],['🐰','#eef1f6'],['🐻','#eef1f6'],['🐧','#eef1f6'],['🐢','#eef1f6'],['🦉','#eef1f6'],['🐹','#eef1f6']];
+const D={players:4,imps:1,names:[],cats:CATS.map(c=>c.id),showCat:false,goal:10};
+const LS=(()=>{try{const k='__t';localStorage.setItem(k,1);localStorage.removeItem(k);return localStorage}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
+const S=Object.assign({},D,JSON.parse(LS.getItem('imp2_s')||'{}'));
+let M=JSON.parse(LS.getItem('imp2_m')||'null'); // match: {scores:{}, round}
+let G=null, voted=[];
+const $=id=>document.getElementById(id);
+const save=()=>{LS.setItem('imp2_s',JSON.stringify(S));LS.setItem('imp2_m',JSON.stringify(M))};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(id){const sb=$('startbar');if(sb)sb.hidden=id!=='s-setup';document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+const nameOf=i=>(S.names[i]||'').trim()||('שחקן '+(i+1));
+const PIMG={0:'data:image/webp;base64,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',1:'data:image/webp;base64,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'};
+const avInner=i=>PIMG[i]?`<img src="${PIMG[i]}" alt="">`:AV[i%AV.length][0];
+const avHTML=(i,cls='')=>`<span class="av ${cls}${PIMG[i]?' pic':''}" style="background:${AV[i%AV.length][1]}">${avInner(i)}</span>`;
+function setAv(el,i){el.style.background=AV[i%AV.length][1];el.classList.toggle('pic',!!PIMG[i]);el.innerHTML=avInner(i)}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+  $('pc').textContent=S.players;$('ic').textContent=S.imps;
+  const n=$('names');n.innerHTML='';
+  for(let i=0;i<S.players;i++){const r=document.createElement('div');r.className='nrow';r.innerHTML=avHTML(i);
+    const inp=document.createElement('input');inp.placeholder='שחקן '+(i+1);inp.value=S.names[i]||'';inp.maxLength=14;
+    inp.oninput=()=>{S.names[i]=inp.value;save()};r.appendChild(inp);n.appendChild(r)}
+  const c=$('cats');c.innerHTML='';
+  CATS.forEach(cat=>{const d=document.createElement('div');d.className='cat'+(S.cats.includes(cat.id)?' sel':'');
+    if(cat.img){d.classList.add('photo');d.innerHTML=`<img class="ph" src="${cat.img}" alt=""><span>${cat.n}<small>${cat.w.length} שמות</small></span>`}
+    else d.innerHTML=`<span class="e">${cat.e}</span>${cat.n}`;
+    d.onclick=()=>{S.cats.includes(cat.id)?S.cats=S.cats.filter(x=>x!==cat.id):S.cats.push(cat.id);save();renderSetup()};c.appendChild(d)});
+  $('t-cat').classList.toggle('on',S.showCat);
+  $('catcnt').textContent=`${S.cats.length} מתוך ${CATS.length}`;
+  const nw=CATS.filter(c=>S.cats.includes(c.id)).reduce((a,c)=>a+c.w.length,0);
+  $('startinfo').textContent=`${S.players} שחקנים · ${S.imps} אימפוסטר${S.imps>1?'ים':''} · ${nw} מילים`;
+}
+const maxImp=()=>Math.max(1,Math.floor((S.players-1)/2));
+function chP(d){S.players=Math.max(3,Math.min(20,S.players+d));S.imps=Math.min(S.imps,maxImp());save();renderSetup()}
+function chI(d){S.imps=Math.max(1,Math.min(maxImp(),S.imps+d));save();renderSetup()}
+function tog(k){S[k]=!S[k];save();renderSetup()}
+function allCats(on){S.cats=on?CATS.map(c=>c.id):[];save();renderSetup()}
+
+/* ---------- round ---------- */
+const used=JSON.parse(LS.getItem('imp_used')||'[]');
+function newGameScores(){M={scores:{},round:0};save()}
+function newGame(){newGameScores();startRound()}
+function startRound(){
+  if(!S.cats.length){toast('בחר לפחות קטגוריה אחת');show('s-setup');return}
+  if(!M)M={scores:{},round:0};
+  const pool=CATS.filter(c=>S.cats.includes(c.id)).flatMap(c=>c.w.map(w=>({w,c})));
+  let fresh=pool.filter(p=>!used.includes(p.w));if(!fresh.length){used.length=0;fresh=pool}
+  const p=pick(fresh);used.push(p.w);if(used.length>600)used.shift();LS.setItem('imp_used',JSON.stringify(used));
+  M.round++;save();
+  G={word:p.w,cat:p.c,imps:shuffle([...Array(S.players).keys()]).slice(0,S.imps),cur:0,seen:[],open:null,starter:Math.floor(Math.random()*S.players)};
+  passScreen();
+}
+function passScreen(){
+  const g=$('pgrid');g.innerHTML='';
+  for(let i=0;i<S.players;i++){const b=document.createElement('button');b.id='pt'+i;b.onclick=()=>reveal(i);g.appendChild(b);drawTile(i)}
+  $('toClues').classList.toggle('wait',G.seen.length<S.players);
+  show('s-pass');
+}
+function drawTile(i){
+  const b=$('pt'+i),open=G.open===i,isImp=G.imps.includes(i),seen=G.seen.includes(i);
+  b.className='ptile'+(open?(isImp?' role imp':' role'):'')+(seen&&!open?' seen':'');
+  if(!open){b.innerHTML=avHTML(i)+nameOf(i)+`<small>${seen?'✓ ראה':'לחץ לגלות'}</small>`;return}
+  b.innerHTML=isImp
+    ?`<span class="rn">${nameOf(i)}</span><span class="rw">אימפוסטר 🤫</span>`+(S.showCat?`<span class="rc">${G.cat.e} ${G.cat.n}</span>`:'')+(G.imps.length>1?`<span class="rc">יש עוד ${G.imps.length-1}</span>`:'')+`<small>לחץ להסתיר</small>`
+    :`<span class="rn">${nameOf(i)}</span><span class="rw">${G.word}</span><span class="rc">${G.cat.e} ${G.cat.n}</span><small>לחץ להסתיר</small>`;
+}
+function reveal(i){
+  const prev=G.open;
+  if(prev!=null){G.open=null;if(!G.seen.includes(prev))G.seen.push(prev);drawTile(prev)}
+  if(prev!==i){G.open=i;drawTile(i)}
+  $('toClues').classList.toggle('wait',G.seen.length<S.players);
+}
+function clues(){
+  if(G.open!=null)reveal(G.open);
+  if(G.seen.length<S.players){toast('עוד לא כולם ראו את הכרטיס');return}
+  $('round-lbl').textContent='סיבוב '+M.round;
+  const ord=[...Array(S.players).keys()].map(k=>(G.starter+k)%S.players);
+  $('order').innerHTML=ord.map((i,k)=>`<div class="o ${k?'':'first'}">${avHTML(i)}<span>${nameOf(i)}${k?'':' <small style="color:var(--grn)">מתחיל</small>'}</span><span class="n">${k+1}</span></div>`).join('');
+  show('s-talk');
+}
+function toVote(){
+  voted=[];
+  $('vote-hint').textContent=G.imps.length>1?`תצביעו ביחד ותבחרו ${G.imps.length} חשודים`:'תצביעו ביחד ותבחרו את מי שקיבל הכי הרבה קולות';
+  const v=$('vote');v.innerHTML='';
+  for(let i=0;i<S.players;i++){const b=document.createElement('button');b.innerHTML=avHTML(i)+nameOf(i);
+    b.onclick=()=>{if(voted.includes(i))voted=voted.filter(x=>x!==i);else{if(voted.length>=G.imps.length)voted.shift();voted.push(i)}
+      [...v.children].forEach((x,j)=>x.classList.toggle('sel',voted.includes(j)))};v.appendChild(b)}
+  show('s-vote');
+}
+function doReveal(){
+  if(voted.length<G.imps.length){toast(G.imps.length>1?`תבחרו ${G.imps.length} חשודים`:'תבחרו חשוד');return}
+  const caught=voted.filter(i=>G.imps.includes(i)).length===G.imps.length;
+  $('res-title').textContent=caught?'תפסתם אותו! 🎉':'הוא חמק! 😈';
+  $('res-who').innerHTML=G.imps.map(i=>`<div>${avHTML(i)}${nameOf(i)} היה האימפוסטר</div>`).join('');
+  $('res-word').textContent=G.word;
+  $('res-next').innerHTML='';
+  if(caught){
+    $('res-ask').innerHTML=`<div class="ask"><b>הזדמנות אחרונה! 🎯</b><div class="muted" style="margin-top:4px">האימפוסטר מנחש את המילה. הוא צדק?</div>
+      <div class="two"><button class="btn red" onclick="finish('guessed')">כן, ניחש 😱</button><button class="btn grn" onclick="finish('crew')">לא ניחש</button></div></div>`;
+  }else{
+    $('res-ask').innerHTML='';
+    finish('escaped',true);
+  }
+  show('s-res');if(caught)confetti(60);
+}
+function finish(outcome,stay){
+  const delta={};
+  for(let i=0;i<S.players;i++){const imp=G.imps.includes(i);let d=0;
+    if(outcome==='crew'&&!imp)d=2; if(outcome==='guessed'&&imp)d=2; if(outcome==='escaped'&&imp)d=3;
+    if(d){const n=nameOf(i);M.scores[n]=(M.scores[n]||0)+d;delta[n]=d}}
+  save();G.delta=delta;G.outcome=outcome;
+  if(outcome==='guessed')$('res-title').textContent='ניחש את המילה! 😈';
+  $('res-ask').innerHTML='';
+  $('res-next').innerHTML=`<button class="btn pur" onclick="toScore()">לטבלת הניקוד 🏆</button>`;
+}
+function rows(){return [...Array(S.players).keys()].map(i=>({i,n:nameOf(i),p:M.scores[nameOf(i)]||0})).sort((a,b)=>b.p-a.p)}
+function boardHTML(withDelta){
+  const r=rows(),max=Math.max(r[0].p,1),medal=['🥇','🥈','🥉'];
+  let rank=0,prev=null;
+  return r.map((x,k)=>{if(x.p!==prev){rank=k;prev=x.p}
+    const d=withDelta&&G.delta[x.n]?`<span class="delta">+${G.delta[x.n]}</span>`:'';
+    return `<div class="prow ${rank===0&&x.p>0?'lead':''}"><span class="bar" style="width:0" data-w="${x.p/max*100}%"></span>
+      <span class="rank" style="z-index:1">${medal[rank]||rank+1}</span>${avHTML(x.i)}<span class="nm">${x.n}</span>${d}<span class="pts">${x.p}</span></div>`}).join('');
+}
+function growBars(root){requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w)))}
+function toScore(){
+  const r=rows();
+  if(false){ // winner
+    const top=r.filter(x=>x.p===r[0].p);
+    setAv($('win-av'),top[0].i);$('win-name').textContent=top.map(x=>x.n).join(' ו');
+    $('win-board').innerHTML=boardHTML(true);show('s-win');growBars($('win-board'));confetti(180);M=null;save();return;
+  }
+  $('score-round').textContent='אחרי סיבוב '+M.round;
+  $('board').innerHTML=boardHTML(true);show('s-score');growBars($('board'));
+}
+
+/* ---------- confetti ---------- */
+function confetti(n){
+  const cv=$('confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#2f6bff','#1fb36b','#e53935','#1b2333','#eef1f6'];
+  const ps=[...Array(n)].map(()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6,s:5+Math.random()*6,c:pick(cols),vr:(Math.random()-.5)*.3}));
+  let t=0;(function f(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++t<240)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})();
+}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2200)}
+function askReset(b){if(b.dataset.armed){delete b.dataset.armed;b.textContent='איפוס ניקוד';newGameScores();toScore();toast('הניקוד אופס');return}
+  b.dataset.armed=1;b.textContent='בטוח? לחץ שוב לאיפוס';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent='איפוס ניקוד'}},3000)}
+renderSetup();
+</script>
+</body>
+</html>
